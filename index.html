@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Global Campus Mate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- 상단 헤더 -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="ri-planet-line"></i>
+                <h1>GCM</h1>
+            </div>
+            <div class="header-actions" style="display: flex; gap: 10px; align-items: center;">
+                <select id="lang-select" aria-label="Language" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 4px; font-size: 12px; cursor: pointer;">
+                    <option value="en">English</option>
+                    <option value="ko">한국어</option>
+                    <option value="uz">O'zbek</option>
+                    <option value="mn">Монгол</option>
+                    <option value="ne">नेपाली</option>
+                    <option value="vi">Tiếng Việt</option>
+                </select>
+                <button class="icon-btn"><i class="ri-notification-3-line"></i><span class="badge"></span></button>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 (SPA 뷰) -->
+        <main id="main-content">
+            
+            <!-- HOME VIEW -->
+            <section id="view-home" class="view active">
+                <div class="greeting-section">
+                    <h2 data-i18n="hello">Hello, <span class="highlight">Alex</span>! 👋</h2>
+                    <p data-i18n="welcome_sub">Meet new campus mates today.</p>
+                </div>
+
+                <div class="essentials-card glass-panel" id="home-essentials" aria-label="Essentials"></div>
+
+                <div class="section-title">
+                    <h3 data-i18n="today_program">Today's Programs</h3>
+                    <button type="button" class="text-btn" id="see-all-btn" data-i18n="see_all">See All</button>
+                </div>
+                <div class="horizontal-scroll" id="recommended-programs">
+                    <!-- Cards injected by JS -->
+                </div>
+
+                <div class="section-title mt-4">
+                    <h3 data-i18n="recommended_mates">Recommended Mates</h3>
+                </div>
+                <div class="mate-list" id="recommended-mates">
+                    <!-- Mates injected by JS -->
+                </div>
+            </section>
+
+            <!-- MATCHING VIEW -->
+            <section id="view-matching" class="view">
+                <div class="page-header">
+                    <h2 data-i18n="matching_explore">Matching Explore</h2>
+                </div>
+                
+                <div class="tabs" id="matching-tabs">
+                    <div class="tab active" data-tab="new" data-i18n="new_friends">New Friends</div>
+                    <div class="tab" data-tab="chats" data-i18n="ongoing_chats">Ongoing Chats</div>
+                </div>
+
+                <div class="mate-list" id="matching-explore"></div>
+                <div class="mate-list hidden" id="matching-chats">
+                    <div class="empty-state" id="chats-empty-state"></div>
+                    <div id="chats-list"></div>
+                </div>
+            </section>
+
+            <!-- GUIDE VIEW -->
+            <section id="view-guide" class="view">
+                <div class="page-header">
+                    <h2 data-i18n="adaptation_guide">Adaptation Guide</h2>
+                </div>
+
+                <div class="guide-categories" id="guide-categories">
+                    <button type="button" class="category-btn active" data-category="arrival" data-i18n="arrival">Arrival</button>
+                    <button type="button" class="category-btn" data-category="living" data-i18n="living">Living Info</button>
+                    <button type="button" class="category-btn" data-category="cafeteria" data-i18n="cafeteria">Cafeteria</button>
+                </div>
+
+                <div class="checklist-container" id="guide-checklist">
+                    <!-- Checklist injected by JS -->
+                </div>
+            </section>
+
+            <!-- PROFILE VIEW -->
+            <section id="view-profile" class="view">
+                <div class="profile-header">
+                    <div class="avatar-large" style="position:relative;">
+                        <img id="profile-avatar-img" src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Alex">
+                        <button type="button" class="avatar-edit-overlay-btn" id="open-edit-profile" aria-label="Edit profile">
+                            <i class="ri-pencil-line"></i>
+                        </button>
+                    </div>
+                    <h2 id="profile-display-name">Alex Smith</h2>
+                    <p class="school-info"><i class="ri-map-pin-line"></i> <span data-i18n="my_school">Wonkwang Univ Exchange Student 🇺🇸</span></p>
+                    <div class="profile-sub" id="profile-interests-summary"></div>
+                </div>
+
+                <div class="trust-score-card">
+                    <div class="score-header">
+                        <h3 data-i18n="manner_temp">Manner Temp</h3>
+                        <span class="temperature">37.5°C</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 45%;"></div>
+                    </div>
+                    <p class="score-desc" data-i18n="temp_desc">Warm temperature for a first meeting!</p>
+                </div>
+
+                <div class="profile-menu">
+                    <div class="menu-item" id="open-interests">
+                        <div class="menu-icon"><i class="ri-heart-3-line"></i></div>
+                        <div class="menu-text" data-i18n="my_interests">My Interests</div>
+                        <i class="ri-arrow-right-s-line"></i>
+                    </div>
+                    <div class="menu-item" id="open-reviews">
+                        <div class="menu-icon"><i class="ri-history-line"></i></div>
+                        <div class="menu-text" data-i18n="history_reviews">History & Reviews</div>
+                        <i class="ri-arrow-right-s-line"></i>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-icon"><i class="ri-settings-4-line"></i></div>
+                        <div class="menu-text" data-i18n="settings">Settings</div>
+                        <i class="ri-arrow-right-s-line"></i>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 하단 내비게이션 -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-target="view-home">
+                <i class="ri-home-5-line"></i>
+                <i class="ri-home-5-fill active-icon"></i>
+                <span data-i18n="nav_home">Home</span>
+            </div>
+            <div class="nav-item" data-target="view-matching">
+                <i class="ri-user-smile-line"></i>
+                <i class="ri-user-smile-fill active-icon"></i>
+                <span data-i18n="nav_matching">Match</span>
+                <span class="nav-unread-badge hidden" id="nav-chat-badge"></span>
+            </div>
+            <div class="nav-item" data-target="view-guide">
+                <i class="ri-compass-3-line"></i>
+                <i class="ri-compass-3-fill active-icon"></i>
+                <span data-i18n="nav_guide">Guide</span>
+            </div>
+            <div class="nav-item" data-target="view-profile">
+                <i class="ri-user-3-line"></i>
+                <i class="ri-user-3-fill active-icon"></i>
+                <span data-i18n="nav_profile">Profile</span>
+            </div>
+        </nav>
+        
+        <!-- 채팅방 뷰 (전체화면 슬라이드) -->
+        <div id="chatroom-view" class="chatroom-view hidden">
+            <!-- Header -->
+            <div class="chatroom-header">
+                <button type="button" class="cr-back-btn" id="chatroom-back"><i class="ri-arrow-left-line"></i></button>
+                <div class="cr-avatar-wrap">
+                    <img id="chatroom-avatar" src="" alt="" class="cr-avatar">
+                    <span class="cr-online-dot" id="chatroom-online-dot"></span>
+                </div>
+                <div class="chatroom-info">
+                    <div id="chatroom-name" class="chatroom-name"></div>
+                    <div id="chatroom-status" class="chatroom-status">Online</div>
+                </div>
+                <div class="cr-header-actions">
+                    <button class="cr-icon-btn" id="chatroom-more"><i class="ri-more-2-fill"></i></button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="chatroom-messages" id="chatroom-messages"></div>
+
+            <!-- Typing indicator -->
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <div class="typing-avatar-wrap">
+                    <img id="typing-avatar" src="" alt="" class="typing-avatar">
+                </div>
+                <div class="typing-bubble">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Input area -->
+            <div class="chatroom-input-area">
+                <button type="button" class="cr-attach-btn" id="chatroom-attach"><i class="ri-add-circle-fill"></i></button>
+                <input type="text" class="chatroom-input" id="chatroom-input" placeholder="Type a message…" autocomplete="off">
+                <button type="button" class="chatroom-send-btn" id="chatroom-send"><i class="ri-send-plane-fill"></i></button>
+            </div>
+        </div>
+
+        <!-- Context menu for message delete -->
+        <div id="msg-context-menu" class="msg-context-menu hidden">
+            <button id="msg-delete-btn"><i class="ri-delete-bin-line"></i> Delete</button>
+        </div>
+
+        <!-- 모달 컨테이너 -->
+        <div class="modal-overlay" id="greeting-modal">
+            <div class="modal-content glass-panel">
+                <h3 data-i18n="modal_title">Send a quick greeting</h3>
+                <p id="modal-target-name">Say hi to Maria!</p>
+                <div class="template-list">
+                    <button class="template-btn" data-i18n="template1">"Hi! I'm interested in the language exchange program too."</button>
+                    <button class="template-btn" data-i18n="template2">"Nice to meet you! Are you looking for a friend to go to the festival with?"</button>
+                    <button class="template-btn" data-i18n="template3">"How are you adapting to life in Korea?"</button>
+                    <button class="template-btn" data-i18n="template4">"Could you share which bank and phone plan worked for you in Iksan?"</button>
+                </div>
+                <button class="btn-primary mt-3 w-100" id="send-msg-btn" data-i18n="send_msg">Send Message</button>
+                <button class="btn-secondary mt-2 w-100" id="close-modal-btn" data-i18n="cancel">Cancel</button>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="interests-modal" aria-hidden="true">
+            <div class="modal-content glass-panel">
+                <h3 data-i18n="interests_title">Choose your interests</h3>
+                <p data-i18n="interests_sub">Pick a few so mates can match you better.</p>
+                <div class="chip-grid" id="interests-chips"></div>
+                <button class="btn-primary mt-3 w-100" id="save-interests-btn" data-i18n="save">Save</button>
+                <button class="btn-secondary mt-2 w-100" id="close-interests-btn" data-i18n="close">Close</button>
+            </div>
+        </div>
+
+        <!-- 프로필 편집 모달 -->
+        <div class="modal-overlay" id="edit-profile-modal" aria-hidden="true">
+            <div class="modal-content glass-panel">
+                <h3 data-i18n="edit_profile_title">Edit Profile</h3>
+
+                <div class="profile-edit-avatar-wrap">
+                    <img id="edit-avatar-preview" src="" alt="preview" class="avatar-large-preview">
+                    <label class="avatar-edit-btn" for="edit-avatar-file">
+                        <i class="ri-camera-line"></i>
+                    </label>
+                    <input type="file" id="edit-avatar-file" accept="image/*" style="display:none">
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" data-i18n="edit_name_label">Name</label>
+                    <input class="input" id="edit-name-input" type="text" maxlength="40">
+                </div>
+
+                <button class="btn-primary mt-3 w-100" id="save-profile-btn" data-i18n="save">Save</button>
+                <button class="btn-secondary mt-2 w-100" id="close-edit-profile-btn" data-i18n="cancel">Cancel</button>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="reviews-modal" aria-hidden="true">
+            <div class="modal-content glass-panel">
+                <h3 data-i18n="reviews_title">History & Reviews</h3>
+                <p data-i18n="reviews_sub">Write quick notes after meetups or programs.</p>
+
+                <div class="form-row">
+                    <input class="input" id="review-title" placeholder="Title" data-i18n-placeholder="review_title_ph">
+                </div>
+                <div class="form-row">
+                    <select class="input" id="review-rating" aria-label="rating">
+                        <option value="5">★★★★★ (5)</option>
+                        <option value="4">★★★★☆ (4)</option>
+                        <option value="3">★★★☆☆ (3)</option>
+                        <option value="2">★★☆☆☆ (2)</option>
+                        <option value="1">★☆☆☆☆ (1)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <textarea class="input textarea" id="review-note" rows="3" placeholder="Note" data-i18n-placeholder="review_note_ph"></textarea>
+                </div>
+                <button class="btn-primary mt-2 w-100" id="add-review-btn" data-i18n="add_review">Add</button>
+
+                <div class="list" id="reviews-list"></div>
+
+                <button class="btn-secondary mt-2 w-100" id="close-reviews-btn" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
